@@ -1,77 +1,70 @@
-// import Image from "next/image";
-
 import Image from "next/image";
-
-// import fotoPerfil from "public/perfil.png";
+import { SocialIcon } from "./ui/SocialIcon";
 
 export const Hero = () => {
   return (
-    <div className="grid grid-cols-1 p-7 md:grid-cols-5 gap-4  h-screen items-center">
-      <div className="col-span-3">
-        <div className="text-center">
-          <h1 className="text-6xl font-bold animate-fade-down animate-once animate-ease-linear">
-            IVÁN HENRÍQUEZ
+    <header className="min-h-[90vh] flex items-center px-6 md:px-12 py-16">
+      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-12 items-center">
+        <div className="md:col-span-3 text-center md:text-left">
+          <p className="text-sm uppercase tracking-widest text-[var(--color-accent)] mb-3 font-medium animate-fade-down animate-once">
+            Portafolio
+          </p>
+
+          <h1 className="text-5xl md:text-7xl font-bold text-[var(--color-fg)] leading-tight animate-fade-down animate-once">
+            Iván Henríquez
           </h1>
-          <h2 className="text-4xl mt-3 font-bold animate-fade-up animate-once animate-ease-linear">
+
+          <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-fg-muted)] mt-3 animate-fade-up animate-once animate-delay-300">
             Senior Software Developer
           </h2>
-        </div>
-        <div className="flex justify-center space-x-6 m-10">
-          <a
-            href="http://github.com/IvanHenriquez96"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              src={"/github_logo.png"}
-              width={60}
-              height={60}
-              alt="logo github"
-              className="animate-fade-up animate-once animate-delay-500"
-            ></Image>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/ihenriquez96"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              src={"/linkedin.png"}
-              width={60}
-              height={60}
-              alt="logo linkedin"
-              className="animate-fade-up animate-once animate-delay-700"
-            ></Image>
-          </a>
+
+          <div className="flex justify-center md:justify-start gap-4 mt-6 animate-fade-up animate-once animate-delay-500">
+            <SocialIcon
+              network="github"
+              href="http://github.com/IvanHenriquez96"
+              size="md"
+            />
+            <SocialIcon
+              network="linkedin"
+              href="https://www.linkedin.com/in/ihenriquez96"
+              size="md"
+            />
+          </div>
+
+          <p className="text-xl md:text-2xl text-[var(--color-fg)] mt-8 leading-snug animate-fade-up animate-once animate-delay-700">
+            Hoy en día puedes construir de todo con IA,
+            <br className="hidden md:inline" />{" "}
+            <span className="text-[var(--color-accent)]">
+              ¿pero realmente sabes cómo funciona?
+            </span>
+          </p>
+
+          <p className="text-base text-[var(--color-fg-muted)] mt-4 leading-relaxed animate-fade-up animate-once animate-delay-1000">
+            Te invito a recorrer el sitio:
+            <br className="hidden md:inline" />{" "}
+            acá muestro mis proyectos y lo que voy aprendiendo.
+          </p>
         </div>
 
-        <p className="text-center md:text-2xl text-gray-200 animate-fade-up">
-          Hoy en día puedes construir de todo con IA,
-          <br className="hidden md:inline" />
-          {" "}¿pero realmente sabes cómo funciona?
-        </p>
-        <p className="text-center md:text-lg text-gray-300 mt-4 animate-fade-up animate-delay-300">
-          Te invito a recorrer el sitio:
-          <br className="hidden md:inline" />
-          {" "}acá muestro mis proyectos y lo que voy aprendiendo.
-        </p>
-      </div>
-      <div className="mx-auto col-span-2">
-        <div className="w-3/4 mx-auto">
-          <Image
-            src={"/perfil.png"}
-            width={1000}
-            height={1000}
-            alt="foto de perfil"
-            className=" animate-fade animate-once animate-delay-500"
-          ></Image>
+        <div className="md:col-span-2 flex justify-center animate-fade animate-once animate-delay-500">
+          <div className="relative w-56 h-56 md:w-72 md:h-72">
+            <div
+              className="absolute inset-0 rounded-full bg-[var(--color-accent-deep)] opacity-15 blur-2xl"
+              aria-hidden
+            />
+            <div className="relative w-full h-full rounded-full overflow-hidden">
+              <Image
+                src="/perfil.png"
+                alt="Iván Henríquez"
+                width={512}
+                height={512}
+                priority
+                className="object-cover w-full h-full"
+              />
+            </div>
+          </div>
         </div>
-        {/* <img
-          src={"/perfil.png"}
-          alt="foto de perfil"
-          className="w-3/4 mx-auto animate-fade animate-once animate-delay-500 "
-        /> */}
       </div>
-    </div>
+    </header>
   );
 };
