@@ -13,7 +13,7 @@ export const Hero = () => {
             IVÁN HENRÍQUEZ
           </h1>
           <h2 className="text-4xl mt-3 font-bold animate-fade-up animate-once animate-ease-linear">
-            Web Developer
+            Senior Software Developer
           </h2>
         </div>
         <div className="flex justify-center space-x-6 m-10">
@@ -43,24 +43,17 @@ export const Hero = () => {
               className="animate-fade-up animate-once animate-delay-700"
             ></Image>
           </a>
-          <a
-            href="https://www.instagram.com/nachostrife/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              src={"/ig.png"}
-              width={60}
-              height={60}
-              alt="logo instagram"
-              className="animate-fade-up animate-once animate-delay-1000"
-            ></Image>
-          </a>
         </div>
 
         <p className="text-center md:text-2xl text-gray-200 animate-fade-up">
-          Desarrollador Full Stack - NestJS - Node - React - PostgreSQL -
-          MongoDB
+          Hoy en día puedes construir de todo con IA,
+          <br className="hidden md:inline" />
+          {" "}¿pero realmente sabes cómo funciona?
+        </p>
+        <p className="text-center md:text-lg text-gray-300 mt-4 animate-fade-up animate-delay-300">
+          Te invito a recorrer el sitio:
+          <br className="hidden md:inline" />
+          {" "}acá muestro mis proyectos y lo que voy aprendiendo.
         </p>
       </div>
       <div className="mx-auto col-span-2">
