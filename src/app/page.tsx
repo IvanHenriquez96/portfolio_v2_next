@@ -11,20 +11,10 @@ export default function Home() {
     <main>
       <Hero />
       <SeccionTecnologias />
-      <br />
-      <br />
       <SeccionPresentacion />
-      <br />
-      <br />
-      <br />
       <SeccionMotivaciones />
-      <br />
-      <br />
-      <br />
       <SeccionProyectos />
       <SeccionInvLikedin />
-      <br />
-      <br />
       <Footer />
     </main>
   );

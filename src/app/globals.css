@@ -1,104 +1,107 @@
-@import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-
 @import "tailwindcss";
 @plugin "tailwindcss-animated";
 
 @theme {
+  /* colors */
+  --color-bg: #0A131A;
+  --color-bg-elevated: #0F1A22;
+  --color-bg-highlight: #152330;
+
+  --color-fg: #F2F8FA;
+  --color-fg-muted: #9FB4BE;
+  --color-fg-subtle: #5A6E78;
+
+  --color-accent: #4DD6E8;
+  --color-accent-hover: #6FE0EE;
+  --color-accent-deep: #2BA9C0;
+  --color-accent-bg: #0E3540;
+
+  --color-border-subtle: #1E2D36;
+  --color-border-strong: #2D404B;
+
+  /* radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-full: 9999px;
+
+  /* shadows (dark theme) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --shadow-glow-accent: 0 0 24px rgba(77, 214, 232, 0.3);
+
+  /* motion */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --easing-default: cubic-bezier(0.2, 0, 0, 1);
+  --easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* legacy backgroundImage utilities */
   --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
   --background-image-gradient-conic: conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops));
 }
 
+/* === Fondo definitivo: Grid + Black Mages dispersos ===
+   Conecta visualmente con el banner de LinkedIn (paleta cyan/dark)
+   y con el plan operativo metodo JRPG (Black Mage = mascota visual). */
 body {
-  font-family: "Kanit", sans-serif;
-  background-color: #1f0b3a;
-  color: white;
-
-  /* BACKGROUND COLOR #1F0B3A */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23351361' stroke-width='1'%3E%3Cpath d='M769 229L1037 260.9M927 880L731 737 520 660 309 538 40 599 295 764 126.5 879.5 40 599-197 493 102 382-31 229 126.5 79.5-69-63'/%3E%3Cpath d='M-31 229L237 261 390 382 603 493 308.5 537.5 101.5 381.5M370 905L295 764'/%3E%3Cpath d='M520 660L578 842 731 737 840 599 603 493 520 660 295 764 309 538 390 382 539 269 769 229 577.5 41.5 370 105 295 -36 126.5 79.5 237 261 102 382 40 599 -69 737 127 880'/%3E%3Cpath d='M520-140L578.5 42.5 731-63M603 493L539 269 237 261 370 105M902 382L539 269M390 382L102 382'/%3E%3Cpath d='M-222 42L126.5 79.5 370 105 539 269 577.5 41.5 927 80 769 229 902 382 603 493 731 737M295-36L577.5 41.5M578 842L295 764M40-201L127 80M102 382L-261 269'/%3E%3C/g%3E%3Cg fill='%23351361'%3E%3Ccircle cx='769' cy='229' r='5'/%3E%3Ccircle cx='539' cy='269' r='5'/%3E%3Ccircle cx='603' cy='493' r='5'/%3E%3Ccircle cx='731' cy='737' r='5'/%3E%3Ccircle cx='520' cy='660' r='5'/%3E%3Ccircle cx='309' cy='538' r='5'/%3E%3Ccircle cx='295' cy='764' r='5'/%3E%3Ccircle cx='40' cy='599' r='5'/%3E%3Ccircle cx='102' cy='382' r='5'/%3E%3Ccircle cx='127' cy='80' r='5'/%3E%3Ccircle cx='370' cy='105' r='5'/%3E%3Ccircle cx='578' cy='42' r='5'/%3E%3Ccircle cx='237' cy='261' r='5'/%3E%3Ccircle cx='390' cy='382' r='5'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-@keyframes fade-in {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.container {
-  border-bottom: 1px solid black;
-}
-
-.brand-wheel {
-  flex-direction: row;
-  align-items: center;
-  display: flex;
-  overflow: hidden;
+  font-family: var(--font-kanit), sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  background-attachment: fixed;
   position: relative;
-  height: 100px;
-
-  --animationspeed: 45s;
-  --animationdelay: calc(var(--animationspeed) / 2);
+  background-image:
+    linear-gradient(to right, rgba(45, 64, 75, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 64, 75, 0.4) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
-.brand-wheel::before {
-  position: absolute;
-
+body::before {
   content: "";
-  height: 100%;
-  width: 5%;
-  z-index: 2;
+  position: fixed;
+  inset: 0;
   pointer-events: none;
-}
-.brand-wheel::after {
-  position: absolute;
-
-  content: "";
-  height: 100%;
-  width: 5%;
-  z-index: 2;
-  pointer-events: none;
-  right: 0;
-}
-
-.brand-slide {
-  flex-shrink: 0;
-  position: absolute;
-  animation-name: slidelogo;
-  animation-duration: var(--animationspeed);
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  min-width: 100%;
-  display: flex;
-  justify-content: space-around;
-}
-
-.brand-slide.delay {
-  transform: translateX(100%);
-  animation-name: slidelogo2;
-}
-
-.logo-div {
-  display: inline-flex;
-  align-self: center;
-  animation: fade-in 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) forwards;
-  padding: 0 20px 0 20px;
+  z-index: -1;
+  opacity: 0.08;
+  filter: grayscale(100%) brightness(0.65);
+  background-image:
+    url("/blackmage.webp"),
+    url("/blackmage.webp"),
+    url("/blackmage.webp"),
+    url("/blackmage.webp"),
+    url("/blackmage.webp"),
+    url("/blackmage.webp"),
+    url("/blackmage.webp"),
+    url("/blackmage.webp");
+  background-position:
+    8% 8%,
+    78% 14%,
+    22% 32%,
+    91% 42%,
+    14% 58%,
+    66% 68%,
+    32% 82%,
+    85% 88%;
+  background-size:
+    55px auto,
+    65px auto,
+    50px auto,
+    60px auto,
+    70px auto,
+    55px auto,
+    50px auto,
+    65px auto;
+  background-repeat: no-repeat;
 }
 
-@keyframes slidelogo {
-  from {
-    transform: translateX(0%);
-  }
-  to {
-    transform: translateX(-100%);
-  }
+/* Carrusel de tecnologias (SeccionTecnologias) — marquee con loop seamless */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-@keyframes slidelogo2 {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0%);
-  }
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
 }

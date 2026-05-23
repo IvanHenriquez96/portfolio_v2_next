@@ -1,7 +1,7 @@
 export const Footer = () => {
   return (
-    <div className="bg-gray-700 text-center">
-      <p className="p-5">Iván Henríquez - Desarrollador Web 2025</p>
-    </div>
+    <footer className="bg-[var(--color-bg-elevated)] border-t border-[var(--color-border-subtle)] text-center text-[var(--color-fg-muted)] text-sm py-6 px-6">
+      <p>Iván Henríquez · Senior Software Developer · 2026</p>
+    </footer>
   );
 };
