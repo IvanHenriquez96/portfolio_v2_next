@@ -17,7 +17,10 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={kanit.variable}>
-      <body>{children}</body>
+      {/* suppressHydrationWarning: extensiones del navegador (ColorZilla,
+          Grammarly, etc.) inyectan atributos al body antes de la hidratacion,
+          lo que dispara warnings falsos. Esto los silencia solo aqui. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
