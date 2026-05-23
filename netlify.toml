@@ -1,0 +1,12 @@
+# Configuracion de Netlify para portfolio_v2_next
+# Documentacion: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Tailwind 4 + Next 15.5 requieren Node 20+ para algunas dependencias.
+  # Netlify por defecto usa Node 18, lo que causa el warning de "Agent Runners"
+  # y posibles fallas silenciosas en build. Matcheamos con la version local (22).
+  NODE_VERSION = "22"

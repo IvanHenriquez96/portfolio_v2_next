@@ -41,6 +41,9 @@
   /* legacy backgroundImage utilities */
   --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
   --background-image-gradient-conic: conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops));
+
+  /* Animaciones custom (Tailwind 4 genera utility automaticamente desde --animate-*) */
+  --animate-marquee: marquee 40s linear infinite;
 }
 
 /* === Fondo definitivo: Grid + Black Mages dispersos ===
@@ -96,12 +99,13 @@ body::before {
   background-repeat: no-repeat;
 }
 
-/* Carrusel de tecnologias (SeccionTecnologias) — marquee con loop seamless */
+/* Carrusel de tecnologias (SeccionTecnologias) — marquee con loop seamless.
+   Track tiene 3 sets duplicados, animacion mueve -33.333% (= un set entero
+   de los 3). Asi siempre hay 2 sets cubriendo el viewport sin huecos al
+   final del loop, incluso en pantallas anchas.
+   La utility class `animate-marquee` la genera Tailwind 4 desde
+   --animate-marquee declarado en @theme. */
 @keyframes marquee {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  animation: marquee 40s linear infinite;
+  to { transform: translateX(-33.333%); }
 }
