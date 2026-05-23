@@ -12,20 +12,22 @@ const techs = [
 ];
 
 export const SeccionTecnologias = () => {
-  // Duplicamos el array para loop seamless: el track tiene 2 sets,
-  // la animacion mueve -50% (un set entero) y vuelve a empezar.
-  const looped = [...techs, ...techs];
+  // Triplicamos el array para loop seamless en viewports anchos:
+  // el track tiene 3 sets, la animacion mueve -33.333% (un set entero
+  // de 3) y vuelve. Asi siempre hay al menos 2 sets cubriendo el
+  // viewport — sin huecos vacios al final del loop.
+  const looped = [...techs, ...techs, ...techs];
 
   return (
     <section
       aria-label="Tecnologías con las que trabajo"
       className="bg-[var(--color-bg-elevated)] border-y border-[var(--color-border-subtle)] overflow-hidden py-6"
     >
-      <div className="flex gap-16 w-max animate-marquee">
+      <div className="flex w-max animate-marquee">
         {looped.map((t, i) => (
           <div
             key={i}
-            className="flex items-center justify-center h-[50px] flex-shrink-0"
+            className="flex items-center justify-center h-[50px] flex-shrink-0 mr-16"
             aria-hidden={i >= techs.length}
           >
             <Image
